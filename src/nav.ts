@@ -1,4 +1,5 @@
 // Pure logic for the back/forward arrows: tooltips and the history menu.
+import { t } from './i18n.ts';
 import { entryFile, type HistoryEntry } from './history.ts';
 
 export type NavKind = 'back' | 'forward';
@@ -25,8 +26,8 @@ export function navLabel(kind: NavKind, entries: HistoryEntry[], base: string): 
   if (entries.length === 0) return base;
   const target = entryTitle(entries[entries.length - 1]);
   const more = entries.length - 1;
-  const head = `${kind === 'back' ? 'Back' : 'Forward'} to ${target}`;
-  return more > 0 ? `${head} (${more} more)` : head;
+  const head = t(kind === 'back' ? 'nav.backTo' : 'nav.forwardTo', { target });
+  return more > 0 ? t('nav.more', { head, more }) : head;
 }
 
 export interface MenuEntry {

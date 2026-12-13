@@ -1,0 +1,55 @@
+import type { Messages } from '../i18n.ts';
+
+const ru: Messages = {
+  'command.moveLeft': 'Переместить вкладку влево',
+  'command.moveRight': 'Переместить вкладку вправо',
+  'command.moveToPosition': 'Переместить вкладку на позицию {position}',
+  'command.moveToLast': 'Переместить вкладку на последнюю позицию',
+  'command.toggleMaximize': 'Развернуть или свернуть активную вкладку',
+  'command.closeActivateNext': 'Закрыть вкладку и активировать следующую',
+  'command.switchPrevious': 'Перейти к предыдущей вкладке (последней использованной)',
+  'command.showRecent': 'Показать недавние вкладки',
+  'command.toggleFocusLock': 'Включить или выключить блокировку фокуса боковой панели',
+  'command.clearHistory': 'Очистить историю «назад» и «вперёд» всех вкладок',
+
+  'notice.restoreOff': 'Tab history: эта версия Obsidian хранит историю вкладок иначе, поэтому сохранение отключено. Команды вкладок по-прежнему работают.',
+  'notice.cleared': 'Tab history: история «назад» и «вперёд» всех вкладок очищена.',
+  'notice.focusLockOn': 'Tab history: боковые панели больше не забирают фокус.',
+  'notice.focusLockOff': 'Tab history: боковые панели снова забирают фокус.',
+  'notice.moveUnsupported': 'Tab history: эта версия Obsidian устроена иначе, поэтому вкладки нельзя перемещать.',
+  'notice.pinned': 'Tab history: эта вкладка закреплена.',
+  'notice.maximizeMain': 'Tab history: развернуть можно только вкладки в основной области.',
+  'notice.maximizeOnlyGroup': 'Tab history: это единственная группа вкладок, скрывать нечего.',
+
+  'nav.back': 'Назад',
+  'nav.forward': 'Вперёд',
+  'nav.backTo': 'Назад к {target}',
+  'nav.forwardTo': 'Вперёд к {target}',
+  'nav.more': '{head} (ещё {more})',
+
+  'recent.placeholder': 'Поиск по открытым вкладкам',
+  'window.popout': 'Окно {n}',
+  'window.left': 'Левая боковая панель',
+  'window.right': 'Правая боковая панель',
+  'window.main': 'Главное окно',
+
+  'setting.persistHistory.name': 'Сохранять историю между перезапусками',
+  'setting.persistHistory.desc': 'Сохраняет историю «назад» и «вперёд» каждой вкладки и восстанавливает её при запуске Obsidian.',
+  'setting.maxEntries.name': 'Записей на вкладку',
+  'setting.maxEntries.desc': 'Сверх этого числа самые старые записи удаляются (от 1 до 500).',
+  'setting.mouseButtons.name': 'Кнопки мыши 4 и 5',
+  'setting.mouseButtons.desc': 'Переходит назад или вперёд во вкладке под указателем при щелчке по её заголовку кнопкой мыши «назад» или «вперёд».',
+  'setting.afterClose.name': 'После закрытия вкладки активировать',
+  'setting.afterClose.desc': 'Используется командой, которая закрывает вкладку и активирует другую.',
+  'setting.afterClose.adjacent': 'Следующая вкладка (или предыдущая, если закрыта последняя)',
+  'setting.afterClose.recent': 'Последняя использованная вкладка',
+  'setting.focusLock.name': 'Блокировка фокуса боковой панели',
+  'setting.focusLock.desc': 'Щелчок в боковой панели или открытие заметки из неё оставляет фокус в редакторе, так что следующие нажатия клавиш попадают в заметку. Команды, открывающие боковую панель, по-прежнему её показывают.',
+  'setting.recentSidebars.name': 'Недавние вкладки: включать боковые панели',
+  'setting.recentSidebars.desc': 'Также отслеживает вкладки в левой и правой боковых панелях для команд «Перейти к предыдущей вкладке» и «Показать недавние вкладки».',
+  'setting.clear.name': 'Очистить историю',
+  'setting.clear.desc': 'Забывает историю «назад» и «вперёд» каждой открытой вкладки и всё сохранённое.',
+  'setting.clearButton': 'Очистить',
+};
+
+export default ru;

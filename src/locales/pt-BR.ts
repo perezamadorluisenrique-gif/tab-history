@@ -1,0 +1,55 @@
+import type { Messages } from '../i18n.ts';
+
+const ptBR: Messages = {
+  'command.moveLeft': 'Mover a aba para a esquerda',
+  'command.moveRight': 'Mover a aba para a direita',
+  'command.moveToPosition': 'Mover a aba para a posição {position}',
+  'command.moveToLast': 'Mover a aba para a última posição',
+  'command.toggleMaximize': 'Alternar maximizar a aba ativa',
+  'command.closeActivateNext': 'Fechar a aba e ativar a próxima',
+  'command.switchPrevious': 'Mudar para a aba anterior (usada mais recentemente)',
+  'command.showRecent': 'Mostrar abas recentes',
+  'command.toggleFocusLock': 'Alternar o bloqueio de foco da barra lateral',
+  'command.clearHistory': 'Limpar o histórico de voltar e avançar de todas as abas',
+
+  'notice.restoreOff': 'Tab history: esta versão do Obsidian guarda o histórico das abas de outra forma, então o salvamento foi desativado. Os comandos de abas continuam funcionando.',
+  'notice.cleared': 'Tab history: o histórico de voltar e avançar de todas as abas foi limpo.',
+  'notice.focusLockOn': 'Tab history: as barras laterais não tomam mais o foco.',
+  'notice.focusLockOff': 'Tab history: as barras laterais voltam a tomar o foco.',
+  'notice.moveUnsupported': 'Tab history: esta versão do Obsidian organiza as abas de outra forma, então elas não podem ser movidas.',
+  'notice.pinned': 'Tab history: esta aba está fixada.',
+  'notice.maximizeMain': 'Tab history: só é possível maximizar abas da área principal.',
+  'notice.maximizeOnlyGroup': 'Tab history: este é o único grupo de abas, então não há nada para ocultar.',
+
+  'nav.back': 'Voltar',
+  'nav.forward': 'Avançar',
+  'nav.backTo': 'Voltar para {target}',
+  'nav.forwardTo': 'Avançar para {target}',
+  'nav.more': '{head} (mais {more})',
+
+  'recent.placeholder': 'Pesquisar nas abas abertas',
+  'window.popout': 'Janela {n}',
+  'window.left': 'Barra lateral esquerda',
+  'window.right': 'Barra lateral direita',
+  'window.main': 'Janela principal',
+
+  'setting.persistHistory.name': 'Lembrar o histórico entre reinicializações',
+  'setting.persistHistory.desc': 'Salva o histórico de voltar e avançar de cada aba e o restaura quando o Obsidian inicia.',
+  'setting.maxEntries.name': 'Entradas mantidas por aba',
+  'setting.maxEntries.desc': 'As entradas mais antigas são descartadas além deste número (de 1 a 500).',
+  'setting.mouseButtons.name': 'Botões 4 e 5 do mouse',
+  'setting.mouseButtons.desc': 'Volta ou avança na aba sob o ponteiro ao clicar no cabeçalho dela com o botão de voltar ou avançar do mouse.',
+  'setting.afterClose.name': 'Ao fechar uma aba, ativar',
+  'setting.afterClose.desc': 'Usado pelo comando que fecha uma aba e ativa outra.',
+  'setting.afterClose.adjacent': 'A próxima aba (ou a anterior, se for a última)',
+  'setting.afterClose.recent': 'A aba usada mais recentemente',
+  'setting.focusLock.name': 'Bloqueio de foco da barra lateral',
+  'setting.focusLock.desc': 'Clicar em uma barra lateral, ou abrir uma nota a partir dela, mantém o foco no editor para que suas próximas teclas vão para a nota. Os comandos que abrem uma barra lateral ainda a mostram.',
+  'setting.recentSidebars.name': 'Abas recentes: incluir barras laterais',
+  'setting.recentSidebars.desc': 'Também acompanha as abas das barras laterais esquerda e direita para "Mudar para a aba anterior" e "Mostrar abas recentes".',
+  'setting.clear.name': 'Limpar histórico',
+  'setting.clear.desc': 'Esquece o histórico de voltar e avançar de cada aba aberta e tudo o que foi salvo.',
+  'setting.clearButton': 'Limpar',
+};
+
+export default ptBR;

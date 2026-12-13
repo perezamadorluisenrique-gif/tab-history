@@ -1,0 +1,55 @@
+import type { Messages } from '../i18n.ts';
+
+const de: Messages = {
+  'command.moveLeft': 'Tab nach links verschieben',
+  'command.moveRight': 'Tab nach rechts verschieben',
+  'command.moveToPosition': 'Tab an Position {position} verschieben',
+  'command.moveToLast': 'Tab an die letzte Position verschieben',
+  'command.toggleMaximize': 'Aktiven Tab maximieren umschalten',
+  'command.closeActivateNext': 'Tab schließen und den nächsten aktivieren',
+  'command.switchPrevious': 'Zum vorherigen Tab wechseln (zuletzt verwendet)',
+  'command.showRecent': 'Zuletzt verwendete Tabs anzeigen',
+  'command.toggleFocusLock': 'Fokussperre der Seitenleiste umschalten',
+  'command.clearHistory': 'Zurück- und Vorwärtsverlauf aller Tabs löschen',
+
+  'notice.restoreOff': 'Tab history: Diese Obsidian-Version verwaltet den Tab-Verlauf anders, daher ist das Speichern deaktiviert. Die Tab-Befehle funktionieren weiterhin.',
+  'notice.cleared': 'Tab history: Zurück- und Vorwärtsverlauf aller Tabs wurde gelöscht.',
+  'notice.focusLockOn': 'Tab history: Seitenleisten übernehmen den Fokus nicht mehr.',
+  'notice.focusLockOff': 'Tab history: Seitenleisten übernehmen den Fokus wieder.',
+  'notice.moveUnsupported': 'Tab history: Diese Obsidian-Version ordnet Tabs anders an, daher lassen sich Tabs nicht verschieben.',
+  'notice.pinned': 'Tab history: Dieser Tab ist angeheftet.',
+  'notice.maximizeMain': 'Tab history: Nur Tabs im Hauptbereich können maximiert werden.',
+  'notice.maximizeOnlyGroup': 'Tab history: Das ist die einzige Tab-Gruppe, daher gibt es nichts auszublenden.',
+
+  'nav.back': 'Zurück navigieren',
+  'nav.forward': 'Vorwärts navigieren',
+  'nav.backTo': 'Zurück zu {target}',
+  'nav.forwardTo': 'Vor zu {target}',
+  'nav.more': '{head} ({more} weitere)',
+
+  'recent.placeholder': 'Offene Tabs durchsuchen',
+  'window.popout': 'Fenster {n}',
+  'window.left': 'Linke Seitenleiste',
+  'window.right': 'Rechte Seitenleiste',
+  'window.main': 'Hauptfenster',
+
+  'setting.persistHistory.name': 'Verlauf über Neustarts hinweg merken',
+  'setting.persistHistory.desc': 'Speichert den Zurück- und Vorwärtsverlauf jedes Tabs und stellt ihn beim Start von Obsidian wieder her.',
+  'setting.maxEntries.name': 'Gespeicherte Einträge pro Tab',
+  'setting.maxEntries.desc': 'Darüber hinaus werden die ältesten Einträge verworfen (1 bis 500).',
+  'setting.mouseButtons.name': 'Maustasten 4 und 5',
+  'setting.mouseButtons.desc': 'Geht im Tab unter dem Mauszeiger zurück oder vor, wenn du mit der Zurück- oder Vor-Maustaste auf seine Kopfzeile klickst.',
+  'setting.afterClose.name': 'Nach dem Schließen eines Tabs aktivieren',
+  'setting.afterClose.desc': 'Wird vom Befehl verwendet, der einen Tab schließt und einen anderen aktiviert.',
+  'setting.afterClose.adjacent': 'Der nächste Tab (am Ende der vorherige)',
+  'setting.afterClose.recent': 'Der zuletzt verwendete Tab',
+  'setting.focusLock.name': 'Fokussperre der Seitenleiste',
+  'setting.focusLock.desc': 'Ein Klick in eine Seitenleiste oder das Öffnen einer Notiz von dort lässt den Fokus im Editor, sodass deine nächsten Tastenanschläge in der Notiz landen. Befehle, die eine Seitenleiste öffnen, zeigen sie weiterhin an.',
+  'setting.recentSidebars.name': 'Zuletzt verwendete Tabs: Seitenleisten einbeziehen',
+  'setting.recentSidebars.desc': 'Verfolgt auch Tabs in der linken und rechten Seitenleiste für „Zum vorherigen Tab wechseln“ und „Zuletzt verwendete Tabs anzeigen“.',
+  'setting.clear.name': 'Verlauf löschen',
+  'setting.clear.desc': 'Vergisst den Zurück- und Vorwärtsverlauf jedes offenen Tabs und alles Gespeicherte.',
+  'setting.clearButton': 'Löschen',
+};
+
+export default de;

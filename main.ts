@@ -25,6 +25,7 @@ import {
   type SavedHistory,
   type TabHistory,
 } from './src/history.ts';
+import { t } from './src/i18n.ts';
 import { blocksActivation, jumpDelta, menuEntries, navLabel, type NavKind } from './src/nav.ts';
 import { activate, folderOf, parseMru, previousOf, reconcile, sameList, windowLabel } from './src/mru.ts';
 import { afterClose, moveIndex, moveItem, type AfterClose, type MoveTarget } from './src/tabs.ts';
@@ -217,7 +218,7 @@ export default class TabHistoryPlugin extends Plugin {
     });
     if (!supported) {
       this.historySupported = false;
-      new Notice('Tab history: this version of Obsidian keeps tab history differently, so saving it is turned off. The tab commands still work.');
+      new Notice(t('notice.restoreOff'));
     }
     this.restored = true;
     if (any) this.app.workspace.requestSaveLayout();
@@ -261,7 +262,7 @@ export default class TabHistoryPlugin extends Plugin {
     });
     this.saved = emptySaved();
     await this.persist();
-    new Notice('Tab history: cleared the back and forward history of every tab.');
+    new Notice(t('notice.cleared'));
   }
 
   // ---- commands --------------------------------------------------------------
@@ -291,23 +292,23 @@ export default class TabHistoryPlugin extends Plugin {
         },
       });
     };
-    move('move-tab-left', 'Move tab left', 'arrow-left', { kind: 'left' });
-    move('move-tab-right', 'Move tab right', 'arrow-right', { kind: 'right' });
+    move('move-tab-left', t('command.moveLeft'), 'arrow-left', { kind: 'left' });
+    move('move-tab-right', t('command.moveRight'), 'arrow-right', { kind: 'right' });
     for (let position = 1; position <= 8; position++) {
-      move(`move-tab-to-${position}`, `Move tab to position ${position}`, 'arrow-left-to-line', { kind: 'position', position });
+      move(`move-tab-to-${position}`, t('command.moveToPosition', { position }), 'arrow-left-to-line', { kind: 'position', position });
     }
-    move('move-tab-to-last', 'Move tab to last position', 'arrow-right-to-line', { kind: 'last' });
+    move('move-tab-to-last', t('command.moveToLast'), 'arrow-right-to-line', { kind: 'last' });
 
     this.addCommand({
       id: 'toggle-maximize-tab',
-      name: 'Toggle maximize active tab',
+      name: t('command.toggleMaximize'),
       icon: 'maximize',
       callback: () => this.toggleMaximize(),
     });
 
     this.addCommand({
       id: 'close-tab-and-activate-adjacent',
-      name: 'Close tab and activate the next one',
+      name: t('command.closeActivateNext'),
       icon: 'x',
       checkCallback: (checking) => {
         const active = this.activeTabs();
@@ -319,7 +320,7 @@ export default class TabHistoryPlugin extends Plugin {
 
     this.addCommand({
       id: 'switch-to-previous-tab',
-      name: 'Switch to previous tab (most recently used)',
+      name: t('command.switchPrevious'),
       icon: 'history',
       checkCallback: (checking) => {
         const target = this.previousLeaf();
@@ -331,7 +332,7 @@ export default class TabHistoryPlugin extends Plugin {
 
     this.addCommand({
       id: 'show-recent-tabs',
-      name: 'Show recent tabs',
+      name: t('command.showRecent'),
       icon: 'layers',
       checkCallback: (checking) => {
         if (this.recentLeaves().length === 0) return false;
@@ -342,18 +343,18 @@ export default class TabHistoryPlugin extends Plugin {
 
     this.addCommand({
       id: 'toggle-sidebar-focus-lock',
-      name: 'Toggle sidebar focus lock',
+      name: t('command.toggleFocusLock'),
       icon: 'lock',
       callback: async () => {
         this.settings.focusLock = !this.settings.focusLock;
         await this.saveSettings();
-        new Notice(this.settings.focusLock ? 'Tab history: sidebars no longer take the focus.' : 'Tab history: sidebars take the focus again.');
+        new Notice(this.settings.focusLock ? t('notice.focusLockOn') : t('notice.focusLockOff'));
       },
     });
 
     this.addCommand({
       id: 'clear-history',
-      name: 'Clear back and forward history of all tabs',
+      name: t('command.clearHistory'),
       icon: 'eraser',
       callback: () => void this.clearHistory(),
     });
@@ -369,7 +370,7 @@ export default class TabHistoryPlugin extends Plugin {
     // The headers sit in an inner element of tabHeaderContainerEl.
     const container = header?.parentElement;
     if (!header || !container || !tabs.tabHeaderContainerEl?.contains(container)) {
-      new Notice('Tab history: this version of Obsidian arranges tabs differently, so tabs cannot be moved.');
+      new Notice(t('notice.moveUnsupported'));
       return;
     }
     // Reorder the model and the headers together, then let Obsidian save the layout.
@@ -386,7 +387,7 @@ export default class TabHistoryPlugin extends Plugin {
   private closeActiveTab(active: { leaf: WorkspaceLeaf; tabs: WorkspaceTabs & TabsInternals; index: number }) {
     const { leaf, tabs, index } = active;
     if ((leaf as unknown as LeafInternals).pinned) {
-      new Notice('Tab history: this tab is pinned.');
+      new Notice(t('notice.pinned'));
       return;
     }
     const times = tabs.children.map((child) => (child as unknown as LeafInternals).activeTime ?? 0);
@@ -601,11 +602,11 @@ export default class TabHistoryPlugin extends Plugin {
       node = parent;
     }
     if (!node || !node.classList.contains('mod-root')) {
-      new Notice('Tab history: only tabs in the main area can be maximized.');
+      new Notice(t('notice.maximizeMain'));
       return;
     }
     if (hidden.length === 0) {
-      new Notice('Tab history: this is the only tab group, so there is nothing to hide.');
+      new Notice(t('notice.maximizeOnlyGroup'));
       return;
     }
     for (const el of hidden) el.classList.add(MAX_CLASS);
@@ -668,7 +669,7 @@ export default class TabHistoryPlugin extends Plugin {
     const entries = this.entriesOf(target.leaf, target.kind);
     if (!entries) return;
     const { button, kind } = target;
-    button.dataset.tabHistoryBase ??= button.getAttribute('aria-label') ?? (kind === 'back' ? 'Navigate back' : 'Navigate forward');
+    button.dataset.tabHistoryBase ??= button.getAttribute('aria-label') ?? (kind === 'back' ? t('nav.back') : t('nav.forward'));
     button.setAttribute('aria-label', navLabel(kind, entries, button.dataset.tabHistoryBase));
   }
 
@@ -788,7 +789,7 @@ class RecentTabsModal extends SuggestModal<RecentItem> {
     holding: boolean,
   ) {
     super(app);
-    this.setPlaceholder('Search open tabs');
+    this.setPlaceholder(t('recent.placeholder'));
     this.limit = 100;
     this.cycled = holding && this.list() !== null;
     this.setInstructions([
@@ -869,39 +870,18 @@ class RecentTabsModal extends SuggestModal<RecentItem> {
 }
 
 const TEXT = {
-  persistHistory: {
-    name: 'Remember history across restarts',
-    desc: "Save each tab's back and forward history and restore it when Obsidian starts.",
-  },
-  maxEntries: {
-    name: 'Entries kept per tab',
-    desc: 'The oldest entries are dropped beyond this number (1 to 500).',
-  },
-  mouseButtons: {
-    name: 'Mouse buttons 4 and 5',
-    desc: 'Go back or forward in the tab under the pointer when you click its header with the back or forward mouse button.',
-  },
-  afterClose: {
-    name: 'After closing a tab, activate',
-    desc: 'Used by the command that closes a tab and activates another.',
-  },
-  focusLock: {
-    name: 'Sidebar focus lock',
-    desc: 'Clicking in a sidebar, or opening a note from one, keeps the focus in the editor so your next keystrokes go to the note. Commands that open a sidebar still show it.',
-  },
-  recentIncludeSidebars: {
-    name: 'Recent tabs: include sidebars',
-    desc: 'Also track tabs in the left and right sidebars for "Switch to previous tab" and "Show recent tabs".',
-  },
-  clear: {
-    name: 'Clear history',
-    desc: 'Forget the back and forward history of every open tab and everything saved.',
-  },
+  persistHistory: { name: t('setting.persistHistory.name'), desc: t('setting.persistHistory.desc') },
+  maxEntries: { name: t('setting.maxEntries.name'), desc: t('setting.maxEntries.desc') },
+  mouseButtons: { name: t('setting.mouseButtons.name'), desc: t('setting.mouseButtons.desc') },
+  afterClose: { name: t('setting.afterClose.name'), desc: t('setting.afterClose.desc') },
+  focusLock: { name: t('setting.focusLock.name'), desc: t('setting.focusLock.desc') },
+  recentIncludeSidebars: { name: t('setting.recentSidebars.name'), desc: t('setting.recentSidebars.desc') },
+  clear: { name: t('setting.clear.name'), desc: t('setting.clear.desc') },
 };
 
 const AFTER_CLOSE_OPTIONS: Record<string, string> = {
-  adjacent: 'The next tab (or the previous at the end)',
-  recent: 'The most recently used tab',
+  adjacent: t('setting.afterClose.adjacent'),
+  recent: t('setting.afterClose.recent'),
 };
 
 class TabHistorySettingTab extends PluginSettingTab {
@@ -944,7 +924,7 @@ class TabHistorySettingTab extends PluginSettingTab {
   }
 
   private clearButton(setting: Setting) {
-    setting.addButton((button) => button.setButtonText('Clear').onClick(() => void this.plugin.clearHistory()));
+    setting.addButton((button) => button.setButtonText(t('setting.clearButton')).onClick(() => void this.plugin.clearHistory()));
   }
 
   /** The pre-1.13 rendering, from the same text. Obsidian skips it once `getSettingDefinitions()` returns anything. */

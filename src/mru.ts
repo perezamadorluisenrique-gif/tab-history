@@ -1,6 +1,7 @@
 // Pure logic: no `obsidian` import, so tests/ can run it under plain Node.
 // The recent-tabs list holds leaf ids, most recently active first.
 
+import { t } from './i18n.ts';
 /** Ids kept on disk. Plenty for any real workspace. */
 export const MAX_MRU = 200;
 
@@ -64,10 +65,10 @@ export type WindowKind = 'main' | 'popout' | 'left' | 'right';
 
 /** Where a tab lives, for the marker in the list. `n` counts popout windows from 1. */
 export function windowLabel(kind: WindowKind, n = 1): string {
-  if (kind === 'popout') return `Window ${n}`;
-  if (kind === 'left') return 'Left sidebar';
-  if (kind === 'right') return 'Right sidebar';
-  return 'Main window';
+  if (kind === 'popout') return t('window.popout', { n });
+  if (kind === 'left') return t('window.left');
+  if (kind === 'right') return t('window.right');
+  return t('window.main');
 }
 
 /** The folder of a note path, "/" for the vault root, empty for tabs without a file. */

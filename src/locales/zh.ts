@@ -1,0 +1,55 @@
+import type { Messages } from '../i18n.ts';
+
+const zh: Messages = {
+  'command.moveLeft': '向左移动标签页',
+  'command.moveRight': '向右移动标签页',
+  'command.moveToPosition': '将标签页移到第 {position} 个位置',
+  'command.moveToLast': '将标签页移到最后一个位置',
+  'command.toggleMaximize': '切换最大化当前标签页',
+  'command.closeActivateNext': '关闭标签页并激活下一个',
+  'command.switchPrevious': '切换到上一个标签页（最近使用）',
+  'command.showRecent': '显示最近的标签页',
+  'command.toggleFocusLock': '切换侧边栏焦点锁定',
+  'command.clearHistory': '清除所有标签页的后退和前进历史',
+
+  'notice.restoreOff': 'Tab history：此版本的 Obsidian 以不同方式保存标签页历史，因此已关闭保存功能。标签页命令仍可使用。',
+  'notice.cleared': 'Tab history：已清除每个标签页的后退和前进历史。',
+  'notice.focusLockOn': 'Tab history：侧边栏不再获取焦点。',
+  'notice.focusLockOff': 'Tab history：侧边栏重新获取焦点。',
+  'notice.moveUnsupported': 'Tab history：此版本的 Obsidian 以不同方式排列标签页，因此无法移动标签页。',
+  'notice.pinned': 'Tab history：此标签页已固定。',
+  'notice.maximizeMain': 'Tab history：只有主区域中的标签页可以最大化。',
+  'notice.maximizeOnlyGroup': 'Tab history：这是唯一的标签页组，没有可隐藏的内容。',
+
+  'nav.back': '后退',
+  'nav.forward': '前进',
+  'nav.backTo': '后退到 {target}',
+  'nav.forwardTo': '前进到 {target}',
+  'nav.more': '{head}（另有 {more} 项）',
+
+  'recent.placeholder': '搜索已打开的标签页',
+  'window.popout': '窗口 {n}',
+  'window.left': '左侧边栏',
+  'window.right': '右侧边栏',
+  'window.main': '主窗口',
+
+  'setting.persistHistory.name': '重启后保留历史',
+  'setting.persistHistory.desc': '保存每个标签页的后退和前进历史，并在 Obsidian 启动时恢复。',
+  'setting.maxEntries.name': '每个标签页保留的条目数',
+  'setting.maxEntries.desc': '超过此数量后，最旧的条目会被丢弃（1 到 500）。',
+  'setting.mouseButtons.name': '鼠标按键 4 和 5',
+  'setting.mouseButtons.desc': '用鼠标的后退或前进键点击标签页标题时，在指针所在的标签页中后退或前进。',
+  'setting.afterClose.name': '关闭标签页后激活',
+  'setting.afterClose.desc': '用于“关闭标签页并激活下一个”命令。',
+  'setting.afterClose.adjacent': '下一个标签页（位于末尾时为上一个）',
+  'setting.afterClose.recent': '最近使用的标签页',
+  'setting.focusLock.name': '侧边栏焦点锁定',
+  'setting.focusLock.desc': '在侧边栏中点击或从侧边栏打开笔记时，焦点仍保留在编辑器中，接下来的按键会输入到笔记里。打开侧边栏的命令仍会显示侧边栏。',
+  'setting.recentSidebars.name': '最近的标签页：包含侧边栏',
+  'setting.recentSidebars.desc': '同时跟踪左右侧边栏中的标签页，供“切换到上一个标签页”和“显示最近的标签页”使用。',
+  'setting.clear.name': '清除历史',
+  'setting.clear.desc': '清除每个已打开标签页的后退和前进历史以及所有已保存的内容。',
+  'setting.clearButton': '清除',
+};
+
+export default zh;

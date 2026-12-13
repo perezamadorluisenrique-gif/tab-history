@@ -1,0 +1,55 @@
+import type { Messages } from '../i18n.ts';
+
+const fr: Messages = {
+  'command.moveLeft': 'Déplacer l\'onglet vers la gauche',
+  'command.moveRight': 'Déplacer l\'onglet vers la droite',
+  'command.moveToPosition': 'Déplacer l\'onglet à la position {position}',
+  'command.moveToLast': 'Déplacer l\'onglet à la dernière position',
+  'command.toggleMaximize': 'Basculer l\'agrandissement de l\'onglet actif',
+  'command.closeActivateNext': 'Fermer l\'onglet et activer le suivant',
+  'command.switchPrevious': 'Passer à l\'onglet précédent (le plus récemment utilisé)',
+  'command.showRecent': 'Afficher les onglets récents',
+  'command.toggleFocusLock': 'Basculer le verrouillage du focus des barres latérales',
+  'command.clearHistory': 'Effacer l\'historique précédent et suivant de tous les onglets',
+
+  'notice.restoreOff': 'Tab history : cette version d\'Obsidian gère l\'historique des onglets autrement, l\'enregistrement est donc désactivé. Les commandes d\'onglets fonctionnent toujours.',
+  'notice.cleared': 'Tab history : l\'historique précédent et suivant de chaque onglet a été effacé.',
+  'notice.focusLockOn': 'Tab history : les barres latérales ne prennent plus le focus.',
+  'notice.focusLockOff': 'Tab history : les barres latérales reprennent le focus.',
+  'notice.moveUnsupported': 'Tab history : cette version d\'Obsidian organise les onglets autrement, ils ne peuvent donc pas être déplacés.',
+  'notice.pinned': 'Tab history : cet onglet est épinglé.',
+  'notice.maximizeMain': 'Tab history : seuls les onglets de la zone principale peuvent être agrandis.',
+  'notice.maximizeOnlyGroup': 'Tab history : c\'est le seul groupe d\'onglets, il n\'y a donc rien à masquer.',
+
+  'nav.back': 'Naviguer en arrière',
+  'nav.forward': 'Naviguer en avant',
+  'nav.backTo': 'Retour à {target}',
+  'nav.forwardTo': 'Avancer vers {target}',
+  'nav.more': '{head} ({more} de plus)',
+
+  'recent.placeholder': 'Rechercher parmi les onglets ouverts',
+  'window.popout': 'Fenêtre {n}',
+  'window.left': 'Barre latérale gauche',
+  'window.right': 'Barre latérale droite',
+  'window.main': 'Fenêtre principale',
+
+  'setting.persistHistory.name': 'Conserver l\'historique entre les redémarrages',
+  'setting.persistHistory.desc': 'Enregistre l\'historique précédent et suivant de chaque onglet et le restaure au démarrage d\'Obsidian.',
+  'setting.maxEntries.name': 'Entrées conservées par onglet',
+  'setting.maxEntries.desc': 'Les entrées les plus anciennes sont supprimées au-delà de ce nombre (de 1 à 500).',
+  'setting.mouseButtons.name': 'Boutons 4 et 5 de la souris',
+  'setting.mouseButtons.desc': 'Revient en arrière ou avance dans l\'onglet sous le pointeur lorsque vous cliquez sur son en-tête avec le bouton précédent ou suivant de la souris.',
+  'setting.afterClose.name': 'Après la fermeture d\'un onglet, activer',
+  'setting.afterClose.desc': 'Utilisé par la commande qui ferme un onglet et en active un autre.',
+  'setting.afterClose.adjacent': 'L\'onglet suivant (ou le précédent s\'il est le dernier)',
+  'setting.afterClose.recent': 'L\'onglet le plus récemment utilisé',
+  'setting.focusLock.name': 'Verrouillage du focus des barres latérales',
+  'setting.focusLock.desc': 'Cliquer dans une barre latérale, ou y ouvrir une note, garde le focus dans l\'éditeur pour que vos prochaines frappes aillent dans la note. Les commandes qui ouvrent une barre latérale l\'affichent toujours.',
+  'setting.recentSidebars.name': 'Onglets récents : inclure les barres latérales',
+  'setting.recentSidebars.desc': 'Suit aussi les onglets des barres latérales gauche et droite pour « Passer à l\'onglet précédent » et « Afficher les onglets récents ».',
+  'setting.clear.name': 'Effacer l\'historique',
+  'setting.clear.desc': 'Oublie l\'historique précédent et suivant de chaque onglet ouvert et tout ce qui est enregistré.',
+  'setting.clearButton': 'Effacer',
+};
+
+export default fr;
