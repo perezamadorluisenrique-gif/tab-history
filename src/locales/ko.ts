@@ -1,0 +1,55 @@
+import type { Messages } from '../i18n.ts';
+
+const ko: Messages = {
+  'command.moveLeft': '탭을 왼쪽으로 이동',
+  'command.moveRight': '탭을 오른쪽으로 이동',
+  'command.moveToPosition': '탭을 {position}번째 위치로 이동',
+  'command.moveToLast': '탭을 마지막 위치로 이동',
+  'command.toggleMaximize': '활성 탭 최대화 전환',
+  'command.closeActivateNext': '탭을 닫고 다음 탭 활성화',
+  'command.switchPrevious': '이전 탭으로 전환(가장 최근 사용)',
+  'command.showRecent': '최근 탭 표시',
+  'command.toggleFocusLock': '사이드바 포커스 잠금 전환',
+  'command.clearHistory': '모든 탭의 뒤로·앞으로 기록 지우기',
+
+  'notice.restoreOff': 'Tab history: 이 버전의 Obsidian은 탭 기록을 다르게 관리하므로 저장을 껐습니다. 탭 명령은 계속 사용할 수 있습니다.',
+  'notice.cleared': 'Tab history: 모든 탭의 뒤로·앞으로 기록을 지웠습니다.',
+  'notice.focusLockOn': 'Tab history: 이제 사이드바가 포커스를 가져가지 않습니다.',
+  'notice.focusLockOff': 'Tab history: 이제 사이드바가 다시 포커스를 가져갑니다.',
+  'notice.moveUnsupported': 'Tab history: 이 버전의 Obsidian은 탭을 다르게 배치하므로 탭을 이동할 수 없습니다.',
+  'notice.pinned': 'Tab history: 이 탭은 고정되어 있습니다.',
+  'notice.maximizeMain': 'Tab history: 메인 영역의 탭만 최대화할 수 있습니다.',
+  'notice.maximizeOnlyGroup': 'Tab history: 이것이 유일한 탭 그룹이라 숨길 것이 없습니다.',
+
+  'nav.back': '뒤로 가기',
+  'nav.forward': '앞으로 가기',
+  'nav.backTo': '{target}(으)로 뒤로 가기',
+  'nav.forwardTo': '{target}(으)로 앞으로 가기',
+  'nav.more': '{head} (외 {more}개)',
+
+  'recent.placeholder': '열린 탭 검색',
+  'window.popout': '창 {n}',
+  'window.left': '왼쪽 사이드바',
+  'window.right': '오른쪽 사이드바',
+  'window.main': '메인 창',
+
+  'setting.persistHistory.name': '다시 시작해도 기록 유지',
+  'setting.persistHistory.desc': '각 탭의 뒤로·앞으로 기록을 저장하고 Obsidian을 시작할 때 복원합니다.',
+  'setting.maxEntries.name': '탭당 보관할 항목 수',
+  'setting.maxEntries.desc': '이 수를 넘으면 가장 오래된 항목부터 삭제됩니다(1~500).',
+  'setting.mouseButtons.name': '마우스 버튼 4와 5',
+  'setting.mouseButtons.desc': '마우스의 뒤로 또는 앞으로 버튼으로 탭 머리글을 클릭하면 포인터 아래 탭에서 뒤로 또는 앞으로 이동합니다.',
+  'setting.afterClose.name': '탭을 닫은 후 활성화할 탭',
+  'setting.afterClose.desc': '탭을 닫고 다른 탭을 활성화하는 명령에서 사용합니다.',
+  'setting.afterClose.adjacent': '다음 탭(맨 끝이면 이전 탭)',
+  'setting.afterClose.recent': '가장 최근에 사용한 탭',
+  'setting.focusLock.name': '사이드바 포커스 잠금',
+  'setting.focusLock.desc': '사이드바를 클릭하거나 사이드바에서 노트를 열어도 포커스가 편집기에 유지되어 다음 키 입력이 노트로 들어갑니다. 사이드바를 여는 명령은 계속 사이드바를 표시합니다.',
+  'setting.recentSidebars.name': '최근 탭: 사이드바 포함',
+  'setting.recentSidebars.desc': '"이전 탭으로 전환"과 "최근 탭 표시"에서 왼쪽·오른쪽 사이드바의 탭도 추적합니다.',
+  'setting.clear.name': '기록 지우기',
+  'setting.clear.desc': '열려 있는 모든 탭의 뒤로·앞으로 기록과 저장된 모든 것을 지웁니다.',
+  'setting.clearButton': '지우기',
+};
+
+export default ko;

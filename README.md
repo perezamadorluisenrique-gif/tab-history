@@ -6,6 +6,8 @@ Keeps each tab's back and forward history across restarts, and adds commands to 
 
 Obsidian remembers where each tab has been, but only until you quit. With Tab History the back and forward arrows of every tab still work after a restart, and the commands Obsidian lacks for arranging tabs are there.
 
+**Interface languages:** English, 简体中文, 日本語, 한국어, Español, Deutsch, Français, Português (Brasil) and Русский, following Obsidian's language setting. A translation that reads wrong? [Open an issue](https://github.com/perezamadorluisenrique-gif/tab-history/issues/new/choose) with the text and what it should say.
+
 ## History across restarts
 
 Each tab's back and forward lists are saved as you work and put back when Obsidian starts, so the arrows and the "Navigate back" and "Navigate forward" commands pick up where you left off.

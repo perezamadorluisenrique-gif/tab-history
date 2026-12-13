@@ -1,0 +1,55 @@
+import type { Messages } from '../i18n.ts';
+
+const ja: Messages = {
+  'command.moveLeft': 'タブを左へ移動',
+  'command.moveRight': 'タブを右へ移動',
+  'command.moveToPosition': 'タブを {position} 番目へ移動',
+  'command.moveToLast': 'タブを最後の位置へ移動',
+  'command.toggleMaximize': 'アクティブなタブの最大化を切り替え',
+  'command.closeActivateNext': 'タブを閉じて次のタブをアクティブにする',
+  'command.switchPrevious': '前のタブに切り替え（最近使用したもの）',
+  'command.showRecent': '最近のタブを表示',
+  'command.toggleFocusLock': 'サイドバーのフォーカスロックを切り替え',
+  'command.clearHistory': 'すべてのタブの戻る・進む履歴を消去',
+
+  'notice.restoreOff': 'Tab history: このバージョンの Obsidian ではタブ履歴の扱いが異なるため、保存を無効にしました。タブのコマンドは引き続き使えます。',
+  'notice.cleared': 'Tab history: すべてのタブの戻る・進む履歴を消去しました。',
+  'notice.focusLockOn': 'Tab history: サイドバーがフォーカスを奪わなくなりました。',
+  'notice.focusLockOff': 'Tab history: サイドバーが再びフォーカスを取るようになりました。',
+  'notice.moveUnsupported': 'Tab history: このバージョンの Obsidian ではタブの並びの扱いが異なるため、タブを移動できません。',
+  'notice.pinned': 'Tab history: このタブは固定されています。',
+  'notice.maximizeMain': 'Tab history: 最大化できるのはメイン領域のタブだけです。',
+  'notice.maximizeOnlyGroup': 'Tab history: これは唯一のタブグループなので、隠すものはありません。',
+
+  'nav.back': '戻る',
+  'nav.forward': '進む',
+  'nav.backTo': '{target} へ戻る',
+  'nav.forwardTo': '{target} へ進む',
+  'nav.more': '{head}（ほか {more} 件）',
+
+  'recent.placeholder': '開いているタブを検索',
+  'window.popout': 'ウィンドウ {n}',
+  'window.left': '左サイドバー',
+  'window.right': '右サイドバー',
+  'window.main': 'メインウィンドウ',
+
+  'setting.persistHistory.name': '再起動後も履歴を保持',
+  'setting.persistHistory.desc': '各タブの戻る・進む履歴を保存し、Obsidian の起動時に復元します。',
+  'setting.maxEntries.name': 'タブごとに保持する項目数',
+  'setting.maxEntries.desc': 'この数を超えると古い項目から削除されます（1〜500）。',
+  'setting.mouseButtons.name': 'マウスのボタン 4 と 5',
+  'setting.mouseButtons.desc': 'マウスの戻る・進むボタンでタブの見出しをクリックすると、ポインターの下のタブで戻る・進むを行います。',
+  'setting.afterClose.name': 'タブを閉じた後にアクティブにするタブ',
+  'setting.afterClose.desc': 'タブを閉じて別のタブをアクティブにするコマンドで使われます。',
+  'setting.afterClose.adjacent': '次のタブ（末尾の場合は前のタブ）',
+  'setting.afterClose.recent': '最近使用したタブ',
+  'setting.focusLock.name': 'サイドバーのフォーカスロック',
+  'setting.focusLock.desc': 'サイドバーをクリックしたり、サイドバーからノートを開いたりしても、フォーカスはエディターに残り、次のキー入力はノートに入ります。サイドバーを開くコマンドは引き続きサイドバーを表示します。',
+  'setting.recentSidebars.name': '最近のタブ: サイドバーを含める',
+  'setting.recentSidebars.desc': '「前のタブに切り替え」と「最近のタブを表示」で、左右のサイドバーのタブも追跡します。',
+  'setting.clear.name': '履歴を消去',
+  'setting.clear.desc': '開いているすべてのタブの戻る・進む履歴と、保存済みの内容をすべて消去します。',
+  'setting.clearButton': '消去',
+};
+
+export default ja;

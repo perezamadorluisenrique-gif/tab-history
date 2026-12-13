@@ -1,0 +1,55 @@
+import type { Messages } from '../i18n.ts';
+
+const es: Messages = {
+  'command.moveLeft': 'Mover la pestaña a la izquierda',
+  'command.moveRight': 'Mover la pestaña a la derecha',
+  'command.moveToPosition': 'Mover la pestaña a la posición {position}',
+  'command.moveToLast': 'Mover la pestaña a la última posición',
+  'command.toggleMaximize': 'Alternar maximizar la pestaña activa',
+  'command.closeActivateNext': 'Cerrar la pestaña y activar la siguiente',
+  'command.switchPrevious': 'Cambiar a la pestaña anterior (la usada más recientemente)',
+  'command.showRecent': 'Mostrar pestañas recientes',
+  'command.toggleFocusLock': 'Alternar el bloqueo de foco de la barra lateral',
+  'command.clearHistory': 'Borrar el historial de atrás y adelante de todas las pestañas',
+
+  'notice.restoreOff': 'Tab history: esta versión de Obsidian guarda el historial de pestañas de otra forma, así que se desactivó el guardado. Los comandos de pestañas siguen funcionando.',
+  'notice.cleared': 'Tab history: se borró el historial de atrás y adelante de todas las pestañas.',
+  'notice.focusLockOn': 'Tab history: las barras laterales ya no toman el foco.',
+  'notice.focusLockOff': 'Tab history: las barras laterales vuelven a tomar el foco.',
+  'notice.moveUnsupported': 'Tab history: esta versión de Obsidian organiza las pestañas de otra forma, así que no se pueden mover.',
+  'notice.pinned': 'Tab history: esta pestaña está fijada.',
+  'notice.maximizeMain': 'Tab history: solo se pueden maximizar las pestañas del área principal.',
+  'notice.maximizeOnlyGroup': 'Tab history: es el único grupo de pestañas, así que no hay nada que ocultar.',
+
+  'nav.back': 'Ir atrás',
+  'nav.forward': 'Ir adelante',
+  'nav.backTo': 'Atrás a {target}',
+  'nav.forwardTo': 'Adelante a {target}',
+  'nav.more': '{head} ({more} más)',
+
+  'recent.placeholder': 'Buscar entre las pestañas abiertas',
+  'window.popout': 'Ventana {n}',
+  'window.left': 'Barra lateral izquierda',
+  'window.right': 'Barra lateral derecha',
+  'window.main': 'Ventana principal',
+
+  'setting.persistHistory.name': 'Recordar el historial entre reinicios',
+  'setting.persistHistory.desc': 'Guarda el historial de atrás y adelante de cada pestaña y lo restaura al iniciar Obsidian.',
+  'setting.maxEntries.name': 'Entradas que se guardan por pestaña',
+  'setting.maxEntries.desc': 'Las entradas más antiguas se descartan al superar este número (de 1 a 500).',
+  'setting.mouseButtons.name': 'Botones 4 y 5 del ratón',
+  'setting.mouseButtons.desc': 'Retrocede o avanza en la pestaña bajo el puntero al hacer clic en su encabezado con el botón de atrás o adelante del ratón.',
+  'setting.afterClose.name': 'Al cerrar una pestaña, activar',
+  'setting.afterClose.desc': 'Lo usa el comando que cierra una pestaña y activa otra.',
+  'setting.afterClose.adjacent': 'La siguiente pestaña (o la anterior si es la última)',
+  'setting.afterClose.recent': 'La pestaña usada más recientemente',
+  'setting.focusLock.name': 'Bloqueo de foco de la barra lateral',
+  'setting.focusLock.desc': 'Hacer clic en una barra lateral, o abrir una nota desde ella, mantiene el foco en el editor para que tus siguientes pulsaciones vayan a la nota. Los comandos que abren una barra lateral siguen mostrándola.',
+  'setting.recentSidebars.name': 'Pestañas recientes: incluir barras laterales',
+  'setting.recentSidebars.desc': 'También registra las pestañas de las barras laterales izquierda y derecha para «Cambiar a la pestaña anterior» y «Mostrar pestañas recientes».',
+  'setting.clear.name': 'Borrar historial',
+  'setting.clear.desc': 'Olvida el historial de atrás y adelante de cada pestaña abierta y todo lo guardado.',
+  'setting.clearButton': 'Borrar',
+};
+
+export default es;
